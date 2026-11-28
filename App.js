@@ -1,31 +1,57 @@
 import { StatusBar } from 'expo-status-bar';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Button, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export default function App() {
+  const [todo, setTodo] = useState('');
+  const [todoList, setTodoList] = useState([]);
+
+  function textInputChanged(textChanged) {
+    setTodo(textChanged);
+  }
+
+  function addTodo() {
+    setTodoList((currentTodo) => [...currentTodo, todo]);
+  }
+
   return (
     <View style={styles.container}>
-      <Text style={styles.myText}>Hello React Native</Text>
-      <Text style={styles.myText}>Hành trình thành thạo ReactNative</Text>
-      <StatusBar style="auto" />
-      <Button title="Press me" />
+      <View style={styles.inputContain}>
+        <TextInput onChangeText={textInputChanged} style={styles.textContain} placeholder='Your todo'/>
+        <Button onPress={addTodo} title='Add todo'/>
+      </View>
+      <View  style={styles.todoList}>
+        {todoList.map((todo) => (
+          <Text key={todo}>{todo}</Text>
+        ))}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  myText: {
-    color: "brown",
-    fontSize: 20,
-    fontWeight: "bold",
-    borderWidth: 1,
-    borderColor: "lightblue",
+    paddingTop: 50,
     padding: 10,
-    margin: 10
+    flex: 1
+  },
+  inputContain: {
+    flexDirection: 'row',
+    padding: 5,
+    borderColor: 'gray',
+    borderBottomWidth: 1,
+    marginBottom: 50,
+    flex: 1,
+    alignItems: 'center'
+  },
+  textContain: {
+    borderWidth: 2,
+    borderColor: 'gray',
+    width: '80%',
+    height: 40,
+    padding: 5,
+  },
+  todoList: {
+    flex: 6
   }
 });
