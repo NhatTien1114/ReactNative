@@ -5,20 +5,16 @@ import { Button, StyleSheet, Text, TextInput, View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { FontAwesome } from '@react-native-vector-icons/fontawesome';
 import HomeTabView from './MyTabView';
+import DetailsList from './DetailsList';
 
 function DetailsScreen() {
   return (
-    <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
-      <Text>Details Screen</Text>
-    </View>
+    <DetailsList/>
   );
 }
 
 function HomeScreen() {
   return (
-    // <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
-    //   <Text>Home Screen</Text>
-    // </View>
     <HomeTabView/>
   );
 }
@@ -88,7 +84,7 @@ export default function App() {
 //     height: 40,
 //     padding: 5,
 //   },
-//   todoList: {
+  // todoList: {
 //     flex: 6
 //   }
 // });
